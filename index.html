@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chune Music</title>
-<meta name="claude:search" content="The website for Chune Music, an iPhone music player for Apple Music built around a click wheel. Screens and short looping videos of the app sit in drawn iPhone frames on a black page lit in gold and green, showing skipping songs, turning the volume and scrubbing through a song; color swatches switch the phone to the app tinted by each album; then a gallery of screens, features, requirements, privacy and support. A product landing page for an iOS app.">
+<meta name="claude:search" content="The website for Chune Music, an iPhone music player for Apple Music built around a click wheel. Screens and short looping videos of the app sit in drawn iPhone frames on a black page lit in gold and green, showing skipping songs, turning the volume and scrubbing through a song, then a gallery of screens, features, requirements, privacy and support. A product landing page for an iOS app.">
 <link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,15 +79,8 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--ink)}
 
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
 .split.flip>:first-child{order:2}
-.covers{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
-.sw{width:56px;height:56px;border-radius:14px;border:0;padding:0;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.1) inset;transition:transform .15s}
-.sw:hover{transform:translateY(-2px)}
-.sw[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:3px}
-.sw:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.pick{margin-top:16px;color:var(--dim);font-size:15px;min-height:1.5em}
-.pick b{color:var(--ink);font-weight:700}
-#tintph .scr img{transition:opacity .18s}
-@media(prefers-reduced-motion:reduce){.sw,#tintph .scr img{transition:none}}
+.covers{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.covers i{display:block;width:56px;height:56px;border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.08) inset}
 .dark2{background:#0a0a0a;border-block:1px solid #151515}
 
 .galhead{display:flex;align-items:end;gap:16px;flex-wrap:wrap}
@@ -199,10 +192,15 @@ footer .wrap>span:last-child{margin-left:auto}
       <h2>Every cover sets the color.</h2>
       <p class="lead">Buttons, highlights and album pages take their color from the music you're playing. A gray cover gives a quiet tint of its own; a bright one lights the whole app.</p>
       <p class="lead">Everything else stays pure black, so the artwork is what you see.</p>
-      <div class="covers" id="tints" role="group" aria-label="Play an album to see the app take its color"></div>
-      <p class="pick" id="pick" aria-live="polite">Tap a color to play that album.</p>
+      <div class="covers" aria-hidden="true">
+        <i style="background:linear-gradient(160deg,#ffb26b,#c2366a)"></i>
+        <i style="background:linear-gradient(160deg,#9b5cff,#e2446c)"></i>
+        <i style="background:linear-gradient(160deg,#e8c25a,#6a4b12)"></i>
+        <i style="background:linear-gradient(160deg,#c9b9a8,#5a3f32)"></i>
+        <i style="background:linear-gradient(160deg,#5ee0ff,#1c5fa8)"></i>
+      </div>
     </div>
-    <div class="ph" id="tintph" data-src="img/tint-costa.jpg" data-alt="The home screen playing Saltwater Gold from Costa: a sunset cover in pink and orange, and the app's buttons in the same warm color."></div>
+    <div class="ph" data-src="img/home.jpg" data-alt="The home screen: a row of album covers along the top, a large sunset cover with the song below it, and a small player bar at the bottom."></div>
   </div>
 </section>
 
@@ -296,30 +294,6 @@ footer .wrap>span:last-child{margin-left:auto}
   for (const el of document.querySelectorAll(".ph[data-src],.ph[data-video]")) {
     el.innerHTML = shell(media(el.dataset.src, el.dataset.alt, el.dataset.video));
   }
-  // The color section: each swatch plays an album, and the phone shows the app as it looks then.
-  const tints = [
-    ["costa", "Costa", "Mar y Sol", "#ffb26b,#c2366a", "a sunset cover in pink and orange, the buttons in the same warm color"],
-    ["liquid", "Liquid Hours", "Juno Vale", "#9b5cff,#e2446c", "a marbled purple and red cover, the card and buttons in violet"],
-    ["orbit", "Low Orbit", "Orla Finch", "#e8c25a,#6a4b12", "a golden ringed planet, the card and buttons in gold"],
-    ["petal", "Petal Logic", "Hana Okada", "#c9b9a8,#5a3f32", "a pale folded flower, the card in a soft warm brown"],
-    ["signals", "Signals", "Nils Aurel", "#5ee6e0,#0d5b66", "a teal pattern of light, the card and buttons in teal"],
-  ];
-  const box = document.getElementById("tints"), pick = document.getElementById("pick"), shot = document.querySelector("#tintph img");
-  box.innerHTML = tints.map(([id, name, by, g], i) =>
-    `<button type="button" class="sw" data-i="${i}" aria-pressed="${i === 0}" aria-label="${esc(name)} by ${esc(by)}" style="background:linear-gradient(160deg,${g})"></button>`).join("");
-  const show = i => {
-    const [id, name, by, , alt] = tints[i];
-    box.querySelectorAll(".sw").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.i === i)));
-    pick.innerHTML = `Playing <b>${esc(name)}</b> by ${esc(by)}`;
-    shot.style.opacity = "0";
-    const next = new Image();
-    next.onload = () => { shot.src = next.src; shot.alt = `The home screen playing ${name}: ${alt}.`; shot.style.opacity = "1"; };
-    next.src = `img/tint-${id}.jpg`;
-  };
-  box.addEventListener("click", e => { const b = e.target.closest(".sw"); if (b) show(+b.dataset.i); });
-  // Fetched ahead once the page has settled, so a tap swaps at once.
-  addEventListener("load", () => setTimeout(() => tints.forEach(([id]) => { new Image().src = `img/tint-${id}.jpg`; }), 1200));
-
   const gal = document.getElementById("gal");
   gal.innerHTML = shots.map(([src, t, s, alt]) =>
     `<figure><div class="ph">${shell(media(src, alt))}</div><figcaption><b>${esc(t)}</b><span>${esc(s)}</span></figcaption></figure>`).join("");
