@@ -12,9 +12,11 @@ screenshots, what the app needs and what it keeps, and a way to get in touch.
 | `index.html` | The whole site: markup, styles and a small script in one file |
 | `img/` | The app icon and the screenshots used in the gallery |
 | `video/` | The wheel demo clips (`.mp4`) and their poster frames (`.jpg`) |
+| `fonts/` | The Archivo font (`.woff2`) and its licence (`OFL.txt`) |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are, without Jekyll |
 
-The only outside resource is the Archivo font from Google Fonts. No third-party scripts are used.
+Everything is served from this repository, the Archivo font included, so the page makes no requests to
+other sites. No third-party scripts are used.
 
 ## Previewing
 
@@ -29,7 +31,6 @@ minute or two.
 
 ## Updating screenshots and videos
 
-The same images and clips are kept in the app repository under `website/`
-([chune-music](https://github.com/DavisEngr/chune-music)). Replace files here with new ones under
-the same names so `index.html` needs no changes. Screenshots stay `.jpg`, and each `.mp4` keeps
+This repository is the only copy of the site's images and clips. Replace files here with new ones
+under the same names so `index.html` needs no changes. Screenshots stay `.jpg`, and each `.mp4` keeps
 a matching `.jpg` poster.
