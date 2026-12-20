@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chune Music</title>
 <meta name="claude:search" content="The website for Chune Music, an iPhone music player for Apple Music built around a click wheel. Screens and short looping videos of the app sit in drawn iPhone frames on a black page lit in gold and green, showing skipping songs, turning the volume and scrubbing through a song, then a gallery of screens, features, requirements, privacy and support. A product landing page for an iOS app.">
+<meta name="description" content="Chune Music is an iPhone player for Apple Music built around a click wheel. Spin to scrub, hold to flip through your albums, and let every cover color the app.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chune Music">
+<meta property="og:title" content="Chune Music: your Apple Music, on a wheel">
+<meta property="og:description" content="An iPhone player for Apple Music built around a click wheel. Spin to scrub, hold to flip through your albums, and let every cover color the app.">
+<meta property="og:url" content="https://davisengr.github.io/chune-music-site/">
+<meta property="og:image" content="https://davisengr.github.io/chune-music-site/img/share.jpg">
+<meta property="og:image:alt" content="The Chune Music icon and name beside the player on an iPhone">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="img/icon.png">
 <link rel="icon" href="img/icon.png">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -153,7 +164,7 @@ footer .wrap>span:last-child{margin-left:auto}
       </div>
       <p class="note">Coming to the App Store. For iPhone with iOS 26.</p>
     </div>
-    <div class="ph" data-src="img/player.jpg" data-alt="The Chune Music player: a sunset album cover fills the top, the song title sits below, and a round click wheel shows the song's progress as a light arc."></div>
+    <div class="ph" data-src="img/share.jpg" data-alt="The Chune Music player: a sunset album cover fills the top, the song title sits below, and a round click wheel shows the song's progress as a light arc."></div>
   </div>
 </header>
 
@@ -333,6 +344,8 @@ footer .wrap>span:last-child{margin-left:auto}
     ["M4 6h16M4 12h16M4 18h10M18 16l3 2-3 2", "Queue that listens", "Play next, add to the end, drag to reorder, and save the queue as a playlist."],
     ["M12 12l7 3-3 1-1 3zM8 3v3M3 8h3M4.5 4.5l2 2", "Small touches", "Tap the time for time left, tap the title to copy it, and hold next or previous to wind through a song."],
     ["M9 4h6l-1 6 3 3H7l3-3zM12 13v7", "Your favorites first", "Hold an album to pin it to the front. Playlists you played last come first, wherever you played them."],
+    ["M4 4h7v7H4zM13 4h7v7h-7zM4 13h16v7H4z", "Widgets", "What's playing on your Home Screen and Lock Screen, with play, pause and next, and a play button in Control Centre."],
+    ["M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3M6 11a6 6 0 0 0 12 0M12 17v4", "Siri and Shortcuts", "Say \"Shuffle my library in Chune Music\" or \"Play my starred songs in Chune Music\". They're in the Shortcuts app too."],
     ["M5 5h6v6H5zM13 5h6v6h-6zM5 13h6v6H5zM13 13h6v6h-6z", "Icons to choose", "Pick the app icon you like from five, in Settings."],
   ];
   document.getElementById("feats").innerHTML = feats.map(([d, t, p, tag]) =>
