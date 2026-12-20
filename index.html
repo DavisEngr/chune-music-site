@@ -6,10 +6,12 @@
 <title>Chune Music</title>
 <meta name="claude:search" content="The website for Chune Music, an iPhone music player for Apple Music built around a click wheel. Screens and short looping videos of the app sit in drawn iPhone frames on a black page lit in gold and green, showing skipping songs, turning the volume and scrubbing through a song, then a gallery of screens, features, requirements, privacy and support. A product landing page for an iOS app.">
 <link rel="icon" href="img/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Archivo, served from this site rather than Google's, so visiting asks nothing of anyone else. SIL Open Font License: fonts/OFL.txt */
+@font-face{font-family:Archivo;font-style:normal;font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Archivo;font-style:normal;font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+.soon{display:inline-block;font-size:12px;font-weight:600;line-height:1.6;color:var(--dim);border:1px solid currentColor;border-radius:99px;padding:0 8px;margin-left:8px;vertical-align:middle;letter-spacing:0}
 :root{color-scheme:dark;--bg:#000;--ink:#f5f3ee;--dim:#a9a59c;--panel:#111;--gold:#ffc214;--green:#4deb99;--grad:linear-gradient(45deg,#ffc214,#4deb99)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
@@ -191,7 +193,7 @@ footer .wrap>span:last-child{margin-left:auto}
     <div>
       <h2>Every cover sets the color.</h2>
       <p class="lead">Buttons, highlights and album pages take their color from the music you're playing. A gray cover gives a quiet tint of its own; a bright one lights the whole app.</p>
-      <p class="lead">Everything else stays pure black, so the artwork is what you see.</p>
+      <p class="lead">Everything else steps back, so the artwork is what you see.</p>
       <div class="covers" aria-hidden="true">
         <i style="background:linear-gradient(160deg,#ffb26b,#c2366a)"></i>
         <i style="background:linear-gradient(160deg,#9b5cff,#e2446c)"></i>
@@ -323,14 +325,14 @@ footer .wrap>span:last-child{margin-left:auto}
     ["M4 20V10M10 20V4M16 20v-7M22 20H2", "Your listening", "Minutes each day, the hours you listen, your top artists, albums and songs, and a year card to share."],
     ["M12 4v11M7 10l5 5 5-5M5 20h14", "Downloaded only", "Show just the music that's on your iPhone, for flights and bad signal."],
     ["M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M16 16l4 4", "All of Apple Music", "Search your library, or switch to find songs, artists and albums you don't own yet."],
-    ["M7 9a3 3 0 1 0 0 .1M17 9a3 3 0 1 0 0 .1M2 19c1-3 3-5 5-5s4 2 5 5M12 19c1-3 3-5 5-5s4 2 5 5", "Listen Together", "Share what's playing over SharePlay, so friends hear the same song at the same moment."],
-    ["M3 17h18M5 17l2-6h10l2 6M7 20v-3M17 20v-3M7 11l1-4h8l1 4", "CarPlay", "Last played, albums, playlists and artists on the car's screen."],
+    ["M7 9a3 3 0 1 0 0 .1M17 9a3 3 0 1 0 0 .1M2 19c1-3 3-5 5-5s4 2 5 5M12 19c1-3 3-5 5-5s4 2 5 5", "Listen Together", "Share what's playing over SharePlay, so friends hear the same song at the same moment.", "Beta"],
+    ["M3 17h18M5 17l2-6h10l2 6M7 20v-3M17 20v-3M7 11l1-4h8l1 4", "CarPlay", "Last played, albums, playlists and artists on the car's screen, once Apple has approved it.", "Coming soon"],
     ["M12 8v1M12 11v5M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0", "Song Info", "Sound quality, lyrics, label, the album's story and how often you've played it."],
     ["M4 6h16M4 12h16M4 18h10M18 16l3 2-3 2", "Queue that listens", "Play next, add to the end, drag to reorder, and save the queue as a playlist."],
     ["M5 5h6v6H5zM13 5h6v6h-6zM5 13h6v6H5zM13 13h6v6h-6z", "Icons to choose", "Pick the app icon you like from five, in Settings."],
   ];
-  document.getElementById("feats").innerHTML = feats.map(([d, t, p]) =>
-    `<div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg><h3>${t}</h3><p>${p}</p></div>`).join("");
+  document.getElementById("feats").innerHTML = feats.map(([d, t, p, tag]) =>
+    `<div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg><h3>${esc(t)}${tag ? `<span class="soon">${esc(tag)}</span>` : ""}</h3><p>${esc(p)}</p></div>`).join("");
 
   const btn = document.getElementById("copy");
   btn.addEventListener("click", async () => {
