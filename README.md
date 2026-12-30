@@ -1,15 +1,16 @@
 # Chune Music: Website
 
-The landing page for Chune Music, an iPhone player for Apple Music built around a click wheel. It
+The landing page for Chune Music, an iPhone player for Apple Music built around a wheel. It
 is a single static page with no build step: a hero with the app icon, short looping videos of the
-wheel (scrub, skip and volume), how every cover sets the app's color, a swipeable gallery of
+wheel (scrub and skip), how every cover sets the app's color, a swipeable gallery of
 screenshots, what the app needs and what it keeps, and a way to get in touch.
 
 ## Files
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The whole site: markup, styles and a small script in one file |
+| `index.html` | The home page: markup, styles and a small script in one file |
+| `privacy.html` | The privacy policy, linked from the app and the App Store page |
 | `img/` | The app icon and the screenshots used in the gallery |
 | `video/` | The wheel demo clips (`.mp4`) and their poster frames (`.jpg`) |
 | `fonts/` | The Archivo font (`.woff2`) and its licence (`OFL.txt`) |
