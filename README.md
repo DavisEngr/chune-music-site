@@ -11,7 +11,7 @@ keeps, and a way to get in touch.
 | --- | --- |
 | `index.html` | The home page: markup, styles and a small script in one file |
 | `privacy.html` | The privacy policy, linked from the app and the App Store page |
-| `img/` | The app icon and its alternates (`icon*.png`), the screenshots (`home.jpg`, `crate.jpg`, `queue.jpg`, `album.jpg`, `stats.jpg`), the same screens in an iPhone 18 Pro Max frame (`phone-*.webp`, used on the page), `share.jpg` for link previews, and the demo songs' artwork: `hero-*.jpg` fills the first screen, `cover-*.jpg` is the square cover |
+| `img/` | The app icon and its alternates (`icon*.png`), the screenshots (`home.jpg`, `crate.jpg`, `queue.jpg`, `album.jpg`, `listening.jpg`, `artist.jpg`, `passport.jpg`, `passport-card.jpg`), the same screens in an iPhone 18 Pro Max frame (`phone-*.webp`, used on the page), `share.jpg` for link previews, and the demo songs' artwork: `hero-*.jpg` fills the first screen, `cover-*.jpg` is the square cover |
 | `video/` | The wheel demo clips (`.mp4`) and their poster frames (`.jpg`), not used on the page at the moment |
 | `fonts/` | The Archivo font (`.woff2`) and its licence (`OFL.txt`) |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are, without Jekyll |
