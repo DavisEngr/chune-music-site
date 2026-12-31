@@ -1,9 +1,9 @@
 # Chune Music: Website
 
 The landing page for Chune Music, an iPhone player for Apple Music built around a wheel. It
-is a single static page with no build step: a hero with the app icon, short looping videos of the
-wheel (scrub and skip), how every cover sets the app's color, a swipeable gallery of
-screenshots, what the app needs and what it keeps, and a way to get in touch.
+is a single static page with no build step: a working wheel over full-width album art, the six demo
+covers (picking one recolors the whole page), the wheel's gestures, screenshots, features, what the app
+keeps, and a way to get in touch.
 
 ## Files
 
@@ -11,8 +11,8 @@ screenshots, what the app needs and what it keeps, and a way to get in touch.
 | --- | --- |
 | `index.html` | The home page: markup, styles and a small script in one file |
 | `privacy.html` | The privacy policy, linked from the app and the App Store page |
-| `img/` | The app icon and the screenshots used in the gallery |
-| `video/` | The wheel demo clips (`.mp4`) and their poster frames (`.jpg`) |
+| `img/` | The app icon and its alternates (`icon*.png`), the screenshots, and the demo songs' artwork: `hero-*.jpg` fills the first screen, `cover-*.jpg` is the square cover |
+| `video/` | The wheel demo clips (`.mp4`) and their poster frames (`.jpg`), not used on the page at the moment |
 | `fonts/` | The Archivo font (`.woff2`) and its licence (`OFL.txt`) |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are, without Jekyll |
 
@@ -35,3 +35,9 @@ minute or two.
 This repository is the only copy of the site's images and clips. Replace files here with new ones
 under the same names so `index.html` needs no changes. Screenshots stay `.jpg`, and each `.mp4` keeps
 a matching `.jpg` poster.
+
+## Covers and colors
+
+The artwork was drawn with the app's own cover code (`Sources/ArtRenderer.swift` in the app). Each song's
+name, length and four page colors are in the `songs` list in `index.html`, in the same order as the
+covers in the page.
