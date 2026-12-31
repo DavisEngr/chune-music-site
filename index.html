@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chune Music</title>
-<meta name="claude:search" content="The website for Chune Music, an iPhone music player for Apple Music built around a wheel. Screens and short looping videos of the app sit in drawn iPhone frames on a black page lit in gold and green, showing skipping songs and scrubbing through a song, then a gallery of screens, features, requirements, privacy and support. A product landing page for an iOS app.">
+<meta name="claude:search" content="The website for Chune Music, an iPhone music player for Apple Music built around a wheel. A working wheel sits over full-width album art: spin it to move through a song, or change the cover and the whole page takes its colors. Below are the wheel gestures, app screens, features, privacy and support. A product landing page for an iOS app.">
 <meta name="description" content="Chune Music is an iPhone player for Apple Music built around a wheel. Spin to scrub, hold to flip through your albums, and let every cover color the app.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Chune Music">
@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://davisengr.github.io/chune-music-site/img/share.jpg">
 <meta property="og:image:alt" content="The Chune Music icon and name beside the player on an iPhone">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#240a1f">
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="icon" href="img/icon.png">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,337 +22,327 @@
 /* Archivo, served from this site rather than Google's, so visiting asks nothing of anyone else. SIL Open Font License: fonts/OFL.txt */
 @font-face{font-family:Archivo;font-style:normal;font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Archivo;font-style:normal;font-weight:400 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-.soon{display:inline-block;font-size:12px;font-weight:600;line-height:1.6;color:var(--dim);border:1px solid currentColor;border-radius:99px;padding:0 8px;margin-left:8px;vertical-align:middle;letter-spacing:0}
-:root{color-scheme:dark;--bg:#000;--ink:#f5f3ee;--dim:#a9a59c;--panel:#111;--gold:#ffc214;--green:#4deb99;--grad:linear-gradient(45deg,#ffc214,#4deb99)}
+/* --deep, --mid, --accent and --light come from the cover being played. The script sets them; these are Saltwater Gold's. */
+:root{color-scheme:dark;--deep:#240a1f;--mid:#43142f;--accent:#ff9a5c;--light:#ffe9cf;--side:max(5vw,20px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-img,video{max-width:100%;display:block}
-a{color:inherit}
-h1,h2,h3{font-stretch:125%;line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em}
-h1{font-size:clamp(44px,7vw,84px)}
-h2{font-size:clamp(32px,4.4vw,52px)}
-h3{font-size:19px;font-weight:700;font-stretch:112%}
-p{margin:0}
-.band{padding-block:clamp(56px,8vw,120px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+html{scroll-behavior:smooth;background:var(--deep)}
+body{margin:0;background:var(--deep);color:var(--light);font:17px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body,.mid,.bright{transition:background-color .7s,color .7s}
+img{display:block;max-width:100%}
+a{color:inherit}a:hover{opacity:.8}
+p{margin:0;text-wrap:pretty}
+h1,h2,h3,h4{margin:0}
+h1,h2,.group h3{font-weight:800;font-stretch:125%}
+h1{font-size:clamp(42px,5.7vw,82px);line-height:1;letter-spacing:-.02em;color:#fff}
+h2{font-size:clamp(34px,4.6vw,60px);line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
+h3,h4{font-size:18px;line-height:1.3;font-weight:700;font-stretch:112%}
+b{font-stretch:112%}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,.row:focus-visible,.wheel:has(input:focus-visible){outline:3px solid #fff;outline-offset:3px}
+.bright :focus-visible,.bright .row:focus-visible{outline-color:var(--deep)}
+.band{padding:clamp(56px,7vw,104px) var(--side)}
 .wrap{max-width:1240px;margin:0 auto}
-.lead{color:#d7d3cb;margin-top:18px;max-width:52ch}
+.lead{margin-top:18px;max-width:58ch}
+.mid{background:var(--mid)}
+.bright{background:var(--accent);color:var(--deep)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.row{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
 
-nav{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #161616}
-nav .wrap{max-width:calc(1240px + 2*max(5vw,16px));display:flex;align-items:center;gap:24px;height:64px;padding-inline:max(5vw,16px)}
-nav .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:125%;text-decoration:none;font-size:18px}
-nav .brand img{width:34px;height:34px;border-radius:9px}
-nav .links{margin-left:auto;display:flex;gap:22px;font-size:15px;color:var(--dim)}
-nav .links a{text-decoration:none;padding:10px 0;white-space:nowrap}
-nav .brand{white-space:nowrap}
-nav .links a:hover,nav .links a:focus-visible{color:var(--ink)}
-@media(max-width:760px){nav .links a.opt{display:none}}
+/* First screen */
+header{position:relative;padding:20px var(--side) clamp(48px,5vw,72px)}
+.art{position:absolute;inset:0 0 auto;height:100%;overflow:hidden}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 0;opacity:0;transition:opacity .7s}
+.art img.on{opacity:1}
+.art::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 34%,color-mix(in srgb,var(--deep) 72%,transparent) 56%,var(--deep) 96%)}
+nav{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:60px;padding:0 10px;border-radius:20px;background:color-mix(in srgb,var(--deep) 82%,transparent)}
+nav a{text-decoration:none;padding:11px 12px;font-size:15px;font-weight:600;white-space:nowrap}
+nav .brand{display:flex;align-items:center;gap:12px;padding:0;font-size:18px;font-weight:800;font-stretch:125%}
+nav .brand img{border-radius:11px}
+nav div{display:flex;gap:4px}
+.hero{position:relative;padding-top:clamp(250px,24vw,340px);display:flex;flex-wrap:wrap;gap:48px 64px;align-items:flex-end;justify-content:space-between}
+.words{flex:1 1 480px;max-width:700px}
+.words>p{margin-top:22px;font-size:clamp(18px,1.5vw,21px);max-width:44ch}
+.nb{white-space:nowrap}
+.cta{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:30px;font-size:15px}
+.cta a{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:99px;background:var(--accent);color:var(--deep);font-size:17px;font-weight:700;font-stretch:112%;text-decoration:none}
 
-/* The phone: drawn in the style of a large Pro iPhone. Sized from its own width (cqw), so it scales as one piece. */
-.ph{container-type:inline-size;width:min(100%,340px);margin:0 auto}
-.ph.sm{width:min(100%,290px)}
-.dev{position:relative;padding:1.5cqw;border-radius:17cqw;
-  background:linear-gradient(90deg,#5f5c57 0,#c9c5bd 2.5%,#8e8a83 6%,#7c7872 50%,#8e8a83 94%,#c9c5bd 97.5%,#5f5c57 100%);
-  box-shadow:0 0 0 .35cqw #3c3a37,0 40px 80px -24px rgba(0,0,0,.95),0 0 110px -30px rgba(255,194,20,.3)}
-.bez{background:#050505;padding:2cqw;border-radius:15.6cqw;box-shadow:inset 0 0 0 .3cqw #1c1c1c}
-.scr{position:relative;aspect-ratio:1260/2736;border-radius:13.6cqw;overflow:hidden;background:#000}
-.scr img,.scr video{width:100%;height:100%;object-fit:cover}
-.isl{position:absolute;top:3.1cqw;left:50%;width:29cqw;height:8.6cqw;transform:translateX(-50%);background:#000;border-radius:99px}
-.btn{position:absolute;width:1.3cqw;border-radius:1cqw;background:linear-gradient(90deg,#4f4c48,#b7b3ab 60%,#6d6a64)}
-.btn.l{left:-1.1cqw}.btn.r{right:-1.1cqw;background:linear-gradient(270deg,#4f4c48,#b7b3ab 60%,#6d6a64)}
-.act{top:19%;height:6%}.vu{top:28%;height:11%}.vd{top:41%;height:11%}.side{top:30%;height:17%}
-.cam{top:56%;height:9%;background:linear-gradient(270deg,#2a2a2c,#6a6a6e 60%,#3a3a3c)!important}
+/* The wheel */
+.player{flex:0 1 380px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;font-size:15px}
+.song{color:#fff;font-size:19px;font-stretch:112%}
+.song i{font-style:normal}
+.song span{display:block;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.wheel{position:relative;width:min(100%,340px);aspect-ratio:1;border-radius:50%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.wheel>svg{position:absolute;inset:0;width:100%;height:100%}
+.wheel input{position:absolute;left:50%;top:2%;width:1px;height:1px;opacity:0;pointer-events:none}
+.wheel button{position:absolute;top:39%;width:22%;height:22%;padding:0;border:0;border-radius:50%;background:none}
+.wheel button svg{display:block;width:100%;fill:#fff}
+#prev{left:3%}#next{right:3%}
+.wheel #play{left:29%;top:29%;width:42%;height:42%}
 
-.hero{position:relative;overflow:hidden;padding-top:clamp(40px,6vw,88px)}
-.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none}
-.hero::before{width:60vw;height:60vw;max-width:720px;max-height:720px;right:-14vw;top:-18vw;background:#1f8f5c}
-.hero::after{width:52vw;height:52vw;max-width:640px;max-height:640px;left:-16vw;bottom:-22vw;background:#a87400}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
-.hero p.lede{font-size:clamp(19px,2vw,23px);color:#dedad2;margin-top:22px;max-width:30ch}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-stretch:112%;text-decoration:none}
-.pill.main{background:var(--grad);color:#0b0b0b}
-.pill.ghost{border:1px solid #3a3a3a;color:var(--ink)}
-.pill:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.note{font-size:14px;color:var(--dim);margin-top:16px}
+/* Covers */
+.split{display:flex;flex-wrap:wrap;gap:20px 64px;align-items:flex-end;justify-content:space-between}
+.split h2{flex:1 1 440px;max-width:640px}
+.split p{flex:1 1 340px;max-width:46ch}
+.covers{margin:44px calc(-1*var(--side)) 0}
+.cover{flex:1 0 clamp(168px,16.66%,420px);padding:0;border:0;background:none;text-align:left;scroll-snap-align:start}
+.cover img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;transition:filter .3s}
+.cover:hover img{filter:brightness(1.12)}
+.cover:focus-visible{outline-offset:-3px}
+.cover i{display:block;height:6px;background:var(--accent);opacity:0;transition:opacity .7s}
+.cover[aria-pressed=true] i{opacity:1}
+.cover span{display:block;padding:14px 16px 0;font-size:15px}
+.cover b{display:block;font-size:17px}
 
-.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
-.steps{list-style:none;padding:0;margin:0;display:grid;gap:2px;border-radius:20px;overflow:hidden}
-.steps li{background:var(--panel);padding:16px 20px;display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;align-items:baseline}
-.steps b{font-weight:800;font-stretch:112%;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.steps span{color:#d7d3cb}
-@media(max-width:520px){.steps li{grid-template-columns:minmax(0,1fr);gap:4px}}
+/* Gestures */
+.gestures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px clamp(20px,3vw,40px);margin-top:52px}
+.gestures svg{display:block;width:min(100%,230px);margin-bottom:22px}
+.gestures h3{font-size:22px}
+.gestures p{margin-top:8px;opacity:.86;max-width:30ch}
 
-.clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:clamp(40px,5vw,64px)}
-.clips figure{margin:0}
-.clips figcaption{margin-top:22px;text-align:center}
-.clips figcaption b{display:block;font-stretch:112%;font-size:19px}
-.clips figcaption span{color:var(--dim);font-size:15px}
-@media(max-width:760px){.clips{grid-template-columns:minmax(0,1fr);gap:48px}.clips .ph{width:min(78%,300px)}}
+/* Screens */
+.phones{gap:27px;margin:16px calc(-1*var(--side)) 0;padding:28px max(var(--side),calc(50vw - 620px)) 16px}
+.phones figure{flex:0 0 226px;margin:0;scroll-snap-align:center}
+.phones figure:nth-child(even){margin-top:48px}
+.phones img{width:100%;height:auto;border:7px solid #0a0a0a;border-radius:40px;background:#0a0a0a;box-shadow:0 0 0 1.5px rgba(255,255,255,.35),0 26px 44px -18px rgba(0,0,0,.6)}
+.phones figcaption{margin-top:20px;font-size:15px}
+.phones b{display:block;font-size:17px}
 
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
-.split.flip>:first-child{order:2}
-.covers{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
-.covers i{display:block;width:56px;height:56px;border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.08) inset}
-.dark2{background:#0a0a0a;border-block:1px solid #151515}
+/* Features, privacy, support */
+.features{gap:56px 48px;margin-top:48px}
+.group h3{padding-bottom:18px;border-bottom:3px solid var(--accent);font-size:26px;line-height:1.15;color:var(--accent)}
+.group h4{margin-top:24px}
+.group p{margin-top:4px;opacity:.86}
+.icons{display:flex;gap:10px;margin-top:14px}
+.icons img{border-radius:12px}
+#privacy h2{font-size:clamp(38px,6.6vw,92px)}
+.facts{gap:32px 48px;margin-top:44px}
+.facts p{margin-top:8px}
+#support{padding-bottom:36px}
+#support .lead{max-width:none}
+.mail{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;margin-top:26px}
+.mail a{font-size:clamp(24px,3.4vw,42px);font-weight:800;font-stretch:125%;color:var(--accent);text-underline-offset:6px;text-decoration-thickness:3px}
+.mail button{min-height:48px;padding:0 22px;border:2px solid var(--accent);border-radius:99px;background:none;font-weight:700}
+footer{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:clamp(64px,8vw,112px);font-size:14px}
+footer span:last-child{flex:1 1 320px}
 
-.galhead{display:flex;align-items:end;gap:16px;flex-wrap:wrap}
-.arrows{margin-left:auto;display:flex;gap:10px}
-.arrows button{width:52px;height:52px;border-radius:50%;border:1px solid #3a3a3a;background:#111;color:var(--ink);font-size:22px;cursor:pointer}
-.arrows button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.gal{display:flex;gap:clamp(16px,2.5vw,32px);overflow-x:auto;scroll-snap-type:x mandatory;padding:36px 4px 12px;margin-top:8px;scrollbar-width:none}
-.gal::-webkit-scrollbar{display:none}
-.gal figure{flex:none;width:min(72vw,270px);margin:0;scroll-snap-align:start}
-.gal .ph{width:100%}
-.gal figcaption{margin-top:18px}
-.gal figcaption b{display:block;font-stretch:112%}
-.gal figcaption span{color:var(--dim);font-size:15px}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:2px;margin-top:40px;border-radius:24px;overflow:hidden}
-.grid div{background:var(--panel);padding:26px 24px 28px}
-.grid svg{width:30px;height:30px;stroke:url(#g);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:16px}
-.grid p{color:var(--dim);margin-top:8px;font-size:16px}
-
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,4vw,56px);margin-top:36px}
-.facts h3{margin-bottom:12px}
-.facts ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
-.facts li{padding-left:28px;position:relative;color:#d7d3cb}
-.facts li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;border-radius:50%;background:var(--grad)}
-
-.support{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;background:var(--panel);border-radius:28px;padding:clamp(28px,4vw,48px);margin-top:36px}
-.support .addr{font-size:clamp(20px,2.4vw,28px);font-weight:700;font-stretch:112%;margin-top:10px;overflow-wrap:anywhere}
-.support button{font:inherit;font-weight:700;min-height:52px;padding:0 24px;border-radius:999px;border:0;background:var(--grad);color:#0b0b0b;cursor:pointer}
-.support button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-@media(max-width:600px){.support{grid-template-columns:minmax(0,1fr)}}
-
-footer{color:var(--dim);font-size:14px;border-top:1px solid #161616}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
-footer .wrap>span:last-child{margin-left:auto}
-
-@media(max-width:820px){
-  .hero .wrap,.split,.top{grid-template-columns:minmax(0,1fr)}
-  .split.flip>:first-child{order:0}
-  .hero .ph{width:min(78%,320px)}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:1040px){.art{height:600px}}
+@media(max-width:860px){.gestures{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){nav .opt{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffc214"/><stop offset="1" stop-color="#4deb99"/></linearGradient></defs></svg>
-
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#top"><img src="img/icon.png" alt="">Chune Music</a>
-    <div class="links">
-      <a class="opt" href="#wheel">The wheel</a>
-      <a class="opt" href="#screens">Screens</a>
-      <a class="opt" href="#features">Features</a>
-      <a href="#privacy">Privacy</a>
-      <a href="#support">Support</a>
-    </div>
+<body id="top">
+<header>
+  <div class="art" aria-hidden="true">
+      <img src="img/hero-salt.jpg" alt="" class="on" fetchpriority="high">
+      <img data-src="img/hero-neon.jpg" alt="">
+      <img data-src="img/hero-walls.jpg" alt="">
+      <img data-src="img/hero-cadet.jpg" alt="">
+      <img data-src="img/hero-bloom.jpg" alt="">
+      <img data-src="img/hero-static.jpg" alt="">
   </div>
-</nav>
-
-<header class="band hero" id="top">
-  <div class="wrap">
-    <div>
-      <h1>Your Apple Music, on a wheel.</h1>
-      <p class="lede">Chune Music is an iPhone player built around a wheel. Spin to move through a song, hold to flip through your albums, and let every cover color the app.</p>
-      <div class="cta">
-        <a class="pill main" href="#wheel">Watch it work</a>
-        <a class="pill ghost" href="#support">Get in touch</a>
-      </div>
-      <p class="note">Coming to the App Store. For iPhone with iOS 26.</p>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="#top"><img src="img/icon-classic.png" alt="" width="40" height="40">Chune Music</a>
+    <div><a class="opt" href="#wheel">The wheel</a><a class="opt" href="#screens">Screens</a><a class="opt" href="#features">Features</a><a class="opt" href="#privacy">Privacy</a><a href="#support">Support</a></div>
+  </nav>
+  <div class="hero wrap">
+    <div class="words">
+      <h1>Your Apple Music, <span class="nb">on a wheel.</span></h1>
+      <p>An iPhone player built around a wheel. Spin to move through a song, hold to flip through your albums, and let every cover color the app.</p>
+      <div class="cta"><a href="#wheel">See how it works</a><span>Coming to the App Store.<br>For iPhone with iOS 26.</span></div>
     </div>
-    <div class="ph" data-src="img/player.jpg" data-alt="The Chune Music player: a sunset album cover fills the top, the song title sits below, and a round wheel shows the song's progress as a light arc."></div>
+    <div class="player">
+      <div class="song"><i id="artist">Mar y Sol</i> – <b id="title">Saltwater Gold</b><span id="clock">0:42</span></div>
+      <div class="wheel" id="dial">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="99" fill="color-mix(in srgb, var(--deep) 62%, transparent)"/>
+          <circle cx="100" cy="100" r="99" fill="color-mix(in srgb, var(--light) 9%, transparent)"/>
+          <circle cx="100" cy="100" r="74" fill="none" stroke="var(--accent)" stroke-opacity=".6" stroke-width="44" stroke-linecap="round" pathLength="100" stroke-dasharray="35 200" id="arc" transform="rotate(-90 100 100)"/>
+          <path d="M100 17l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.1-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M91 171h4l6-5v16l-6-5h-4zM105 170q3 4 0 8M109 167q5.5 7 0 14" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="100" cy="100" r="45" fill="var(--mid)"/>
+          <circle cx="100" cy="100" r="42" fill="color-mix(in srgb, var(--accent) 38%, var(--mid))"/>
+          </svg>
+          <input type="range" id="seek" min="0" max="120" step="5" value="42" aria-label="Position in the song" aria-valuetext="0:42">
+          <button type="button" id="prev" aria-label="Previous cover"><svg viewBox="-16 -16 32 32" aria-hidden="true"><path d="M-1 -7L-10 0L-1 7ZM9 -7L0 0L9 7Z"/></svg></button>
+          <button type="button" id="next" aria-label="Next cover"><svg viewBox="-16 -16 32 32" aria-hidden="true"><path d="M1 -7L10 0L1 7ZM-9 -7L0 0L-9 7Z"/></svg></button>
+          <button type="button" id="play" aria-label="Play"><svg viewBox="-42 -42 84 84" aria-hidden="true"><path d="M-8 -12L13 0L-8 12z"/></svg></button>
+      </div>
+      <p>Go on, spin it. Next and previous change the cover.</p>
+    </div>
   </div>
 </header>
 
-<section class="band" id="wheel">
+<section class="band" id="color">
+  <div class="wrap split">
+    <h2>Every cover sets the color.</h2>
+    <p>Buttons, highlights and album pages take their color from the music you’re playing. This page does too: pick a cover and watch.</p>
+  </div>
+  <div class="row covers">
+      <button type="button" class="cover" aria-pressed="true"><img src="img/cover-salt.jpg" alt="" width="640" height="640" loading="lazy"><i></i><span><b>Costa</b>Mar y Sol</span></button>
+      <button type="button" class="cover" aria-pressed="false"><img src="img/cover-neon.jpg" alt="" width="640" height="640" loading="lazy"><i></i><span><b>Liquid Hours</b>Juno Vale</span></button>
+      <button type="button" class="cover" aria-pressed="false"><img src="img/cover-walls.jpg" alt="" width="640" height="640" loading="lazy"><i></i><span><b>Cut &amp; Paste</b>Archive Street</span></button>
+      <button type="button" class="cover" aria-pressed="false"><img src="img/cover-cadet.jpg" alt="" width="640" height="640" loading="lazy"><i></i><span><b>Low Orbit</b>Orla Finch</span></button>
+      <button type="button" class="cover" aria-pressed="false"><img src="img/cover-bloom.jpg" alt="" width="640" height="640" loading="lazy"><i></i><span><b>Petal Logic</b>Hana Okada</span></button>
+      <button type="button" class="cover" aria-pressed="false"><img src="img/cover-static.jpg" alt="" width="640" height="640" loading="lazy"><i></i><span><b>Signals</b>Nils Aurel</span></button>
+  </div>
+</section>
+
+<section class="band mid" id="wheel">
   <div class="wrap">
-    <div class="top">
-      <div>
-        <h2>One wheel does it all.</h2>
-        <p class="lead">The wheel sits where your thumb already is. Move your finger round it and the song follows; let go and it plays from there. No tiny progress bar to aim for.</p>
-      </div>
-      <ul class="steps">
-        <li><b>Spin</b><span>Move through the song. The ring fills as it plays.</span></li>
-        <li><b>Swipe the left side</b><span>Down for louder, back up for quieter. Tap the speaker to mute.</span></li>
-        <li><b>Hold the center</b><span>Flip through your albums as covers, then pick one.</span></li>
-        <li><b>Hold next or previous</b><span>Wind quickly through the song, either way.</span></li>
-      </ul>
-    </div>
-    <div class="clips">
-      <figure>
-        <div class="ph sm" data-video="video/skip" data-alt="Video: tapping next on the wheel moves from a sunset cover to a planet, then a teal pattern, and back again, the whole screen taking each cover's colors."></div>
-        <figcaption><b>Skip a song</b><span>Tap next or previous on the wheel.</span></figcaption>
-      </figure>
-      <figure>
-        <div class="ph sm" data-video="video/scrub" data-alt="Video: spinning the wheel moves through the song, from 0:17 forward to 1:21, back to 0:42, then forward to 1:12, where it plays on."></div>
-        <figcaption><b>Move through a song</b><span>Spin forward or back, let go to play.</span></figcaption>
-      </figure>
+    <h2>One wheel does it all.</h2>
+    <p class="lead">The wheel sits where your thumb already is. Move your finger round it and the song follows; let go and it plays from there. No tiny progress bar to aim for.</p>
+    <div class="gestures">
+      <div><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="color-mix(in srgb, var(--light) 11%, transparent)"/><circle cx="100" cy="100" r="72" fill="none" stroke="var(--accent)" stroke-width="42" stroke-linecap="round" stroke-dasharray="48 100" pathLength="100" transform="rotate(-90 100 100)"/><path d="M100 160l14 12l-14 12" transform="rotate(180 107 172)" fill="none" stroke="var(--deep)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1 -7L-10 0L-1 7ZM9 -7L0 0L9 7Z" transform="translate(28 100)" fill="var(--light)"/><path d="M1 -7L10 0L1 7ZM-9 -7L0 0L-9 7Z" transform="translate(172 100)" fill="var(--deep)"/><circle cx="100" cy="100" r="42" fill="color-mix(in srgb, var(--light) 16%, transparent)"/><path d="M93 88l20 12l-20 12z" fill="var(--light)"/></svg><h3>Spin</h3><p>Move through the song. The ring fills as it plays.</p></div>
+      <div><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="color-mix(in srgb, var(--light) 11%, transparent)"/><path d="M49 49A72 72 0 0 0 49 151" fill="none" stroke="var(--accent)" stroke-width="42" stroke-linecap="round"/><path d="M28 78v44M17 111l11 12l11 -12" fill="none" stroke="var(--deep)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1 -7L-10 0L-1 7ZM9 -7L0 0L9 7Z" transform="translate(28 100)" fill="none"/><path d="M1 -7L10 0L1 7ZM-9 -7L0 0L-9 7Z" transform="translate(172 100)" fill="var(--light)"/><circle cx="100" cy="100" r="42" fill="color-mix(in srgb, var(--light) 16%, transparent)"/><path d="M93 88l20 12l-20 12z" fill="var(--light)"/></svg><h3>Swipe the left side</h3><p>Down for louder, back up for quieter. Tap the speaker to mute.</p></div>
+      <div><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="color-mix(in srgb, var(--light) 11%, transparent)"/><path d="M-1 -7L-10 0L-1 7ZM9 -7L0 0L9 7Z" transform="translate(28 100)" fill="var(--light)"/><path d="M1 -7L10 0L1 7ZM-9 -7L0 0L-9 7Z" transform="translate(172 100)" fill="var(--light)"/><circle cx="100" cy="100" r="42" fill="var(--accent)"/><g fill="none" stroke="var(--deep)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"><rect x="79" y="85" width="30" height="30" rx="4"/><path d="M116 88v24M123 91v18"/></g></svg><h3>Hold the center</h3><p>Flip through your albums as covers, then pick one.</p></div>
+      <div><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="color-mix(in srgb, var(--light) 11%, transparent)"/><circle cx="28" cy="100" r="22" fill="var(--accent)"/><circle cx="172" cy="100" r="22" fill="var(--accent)"/><path d="M-1 -7L-10 0L-1 7ZM9 -7L0 0L9 7Z" transform="translate(28 100)" fill="var(--deep)"/><path d="M1 -7L10 0L1 7ZM-9 -7L0 0L-9 7Z" transform="translate(172 100)" fill="var(--deep)"/><circle cx="100" cy="100" r="42" fill="color-mix(in srgb, var(--light) 16%, transparent)"/><path d="M93 88l20 12l-20 12z" fill="var(--light)"/></svg><h3>Hold next or previous</h3><p>Wind quickly through the song, either way.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band dark2" id="color">
-  <div class="wrap split flip">
-    <div>
-      <h2>Every cover sets the color.</h2>
-      <p class="lead">Buttons, highlights and album pages take their color from the music you're playing. A gray cover gives a quiet tint of its own; a bright one lights the whole app.</p>
-      <p class="lead">Everything else steps back, so the artwork is what you see.</p>
-      <div class="covers" aria-hidden="true">
-        <i style="background:linear-gradient(160deg,#ffb26b,#c2366a)"></i>
-        <i style="background:linear-gradient(160deg,#9b5cff,#e2446c)"></i>
-        <i style="background:linear-gradient(160deg,#e8c25a,#6a4b12)"></i>
-        <i style="background:linear-gradient(160deg,#c9b9a8,#5a3f32)"></i>
-        <i style="background:linear-gradient(160deg,#5ee0ff,#1c5fa8)"></i>
-      </div>
-    </div>
-    <div class="ph" data-src="img/home.jpg" data-alt="The home screen: a row of album covers along the top, a large sunset cover with the song below it, and a small player bar at the bottom."></div>
+<section class="band bright" id="screens">
+  <h2 class="wrap">The artwork is what you see.</h2>
+  <div class="row phones" tabindex="0" role="group" aria-label="Screens of the app">
+      <figure><img src="img/home.jpg" alt="The home screen: a row of album covers above a large sunset cover and a small player bar." width="620" height="1346" loading="lazy"><figcaption><b>Home</b>Tap a cover in the top row and it plays.</figcaption></figure>
+      <figure><img src="img/crate.jpg" alt="Flipping through albums: one cover large in the middle, the next ones stacked beside it, the wheel below." width="620" height="1346" loading="lazy"><figcaption><b>Flip through albums</b>Hold the center of the wheel.</figcaption></figure>
+      <figure><img src="img/queue.jpg" alt="The queue above the wheel: the song playing, then three more." width="620" height="1346" loading="lazy"><figcaption><b>Up next</b>Reorder or remove what’s coming.</figcaption></figure>
+      <figure><img src="img/album.jpg" alt="An album page with a purple and red marbled cover and its title in purple." width="620" height="1346" loading="lazy"><figcaption><b>Albums in their colors</b>Titles take the cover’s own color.</figcaption></figure>
+      <figure><img src="img/stats.jpg" alt="Your Listening: 21 minutes this week, with bar charts by day and by time of day." width="620" height="1346" loading="lazy"><figcaption><b>Your listening</b>Minutes, days and hours, kept on your phone.</figcaption></figure>
   </div>
 </section>
 
-<section class="band" id="screens">
-  <div class="wrap">
-    <div class="galhead">
-      <div>
-        <h2>A closer look.</h2>
-        <p class="lead">Swipe through the rest of the app.</p>
-      </div>
-      <div class="arrows">
-        <button type="button" id="prev" aria-label="Previous screens">&#8592;</button>
-        <button type="button" id="next" aria-label="Next screens">&#8594;</button>
-      </div>
-    </div>
-    <div class="gal" id="gal" tabindex="0" aria-label="Screens of the app"></div>
-  </div>
-</section>
-
-<section class="band dark2" id="features">
+<section class="band" id="features">
   <div class="wrap">
     <h2>Made for listening.</h2>
-    <div class="grid" id="feats"></div>
-  </div>
-</section>
-
-<section class="band" id="privacy">
-  <div class="wrap">
-    <h2>What it needs, and what it keeps.</h2>
-    <div class="facts">
+    <div class="three features group">
       <div>
-        <h3>To use it</h3>
-        <ul>
-          <li>An iPhone with iOS 26.</li>
-          <li>An Apple Music subscription to play from Apple Music. Without one, you can look around with the built-in demo songs.</li>
-          <li>Your permission for Apple Music, asked by iOS the first time.</li>
-        </ul>
+        <h3>Press play</h3>
+        <h4>One-tap play</h4><p>Tap an album or playlist at the top of the home screen and it starts at once. Tap a paused one to carry on.</p>
+        <h4>Smart Shuffle</h4><p>Favors what you haven’t heard lately, and keeps one artist from playing twice in a row.</p>
+        <h4>Crossfade</h4><p>Songs blend into each other, over 2 to 12 seconds.</p>
+        <h4>A queue you control</h4><p>Play next, add to the end, drag to reorder, and save the queue as a playlist.</p>
+        <h4>Sleep timer</h4><p>Stop after a set time, or at the end of the album.</p>
+        <h4>Small touches</h4><p>Tap the time for time left, or tap the title to copy it.</p>
       </div>
       <div>
-        <h3>Privacy</h3>
-        <ul>
-          <li>No account, no ads, no tracking. The app collects nothing about you.</li>
-          <li>Your listening history and stats are kept only on your iPhone.</li>
-          <li>Music, your library and cover pictures come straight from Apple Music. The only thing the app sends is what's playing, to friends you start Listen Together with over SharePlay.</li>
-          <li>The app only changes your library when you ask it to, such as adding a song or saving a playlist.</li>
-        </ul>
-        <p style="margin-top:18px"><a href="privacy.html">Read the full privacy policy</a></p>
+        <h3>Find something</h3>
+        <h4>All of Apple Music</h4><p>Search your library, or switch to find songs, artists and albums you don’t own yet.</p>
+        <h4>For You</h4><p>Apple’s picks for you, new releases and the charts, a tap away.</p>
+        <h4>Your favorites first</h4><p>Hold an album to pin it to the front. Playlists you played last come first.</p>
+        <h4>Downloaded only</h4><p>Show just the music that’s on your iPhone, for flights and bad signal.</p>
+        <h4>Song Info</h4><p>Sound quality, lyrics, label, the album’s story and how often you’ve played it.</p>
+        <h4>Your year</h4><p>Top artists, albums and songs, and a year card to share.</p>
+      </div>
+      <div>
+        <h3>Beyond the app</h3>
+        <h4>Widgets</h4><p>What’s playing on your Home Screen and Lock Screen, and a play button in Control Center.</p>
+        <h4>Siri and Shortcuts</h4><p>Say “Shuffle my library in Chune Music” or “Play my starred songs in Chune Music”.</p>
+        <h4>CarPlay</h4><p>Last Played, Albums, Playlists and Artists on your car’s screen.</p>
+        <h4>Listen Together, in beta</h4><p>Share what’s playing over SharePlay, so friends hear the same song at the same moment.</p>
+        <h4>Five icons to choose</h4><p>Pick the one you like in Settings.</p><div class="icons"><img src="img/icon-classic.png" alt="Classic icon" width="52" height="52" loading="lazy"><img src="img/icon-ocean.png" alt="Ocean icon" width="52" height="52" loading="lazy"><img src="img/icon-blossom.png" alt="Blossom icon" width="52" height="52" loading="lazy"><img src="img/icon-silver.png" alt="Silver icon" width="52" height="52" loading="lazy"><img src="img/icon-sunrise.png" alt="Sunrise icon" width="52" height="52" loading="lazy"></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band dark2" id="support">
+<section class="band mid" id="privacy">
+  <div class="wrap">
+    <h2>No account.<br>No ads.<br>No tracking.</h2>
+    <div class="three facts">
+      <div><h3>Yours stays yours</h3><p>Your listening history and stats are kept only on your iPhone. The app changes your library only when you ask it to.</p></div>
+      <div><h3>The one thing it sends</h3><p>What’s playing, to friends you start Listen Together with over SharePlay. <a href="privacy.html">Read the full privacy policy</a></p></div>
+      <div><h3>What you need</h3><p>An iPhone with iOS 26 and an Apple Music subscription. Without one, look around with the built-in demo songs.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="support">
   <div class="wrap">
     <h2>Questions or ideas?</h2>
-    <div class="support">
-      <div>
-        <p style="color:var(--dim)">Write to the developer. In the app, Settings also has a Send Feedback button.</p>
-        <p class="addr" id="addr">DavisEngr@pm.me</p>
-      </div>
-      <button type="button" id="copy">Copy address</button>
-    </div>
+    <p class="lead">Write to the developer. In the app, Settings also has a Send Feedback button.</p>
+    <div class="mail"><a href="mailto:DavisEngr@pm.me" id="addr">DavisEngr@pm.me</a><button type="button" id="copy">Copy address</button></div>
+    <footer><span>© 2026 Chune Music</span><a href="privacy.html">Privacy policy</a><span>Apple Music is a trademark of Apple Inc. Chune Music is not made by Apple.</span></footer>
   </div>
 </section>
-
-<footer class="band" style="padding-block:32px">
-  <div class="wrap">
-    <span>© 2026 Chune Music</span>
-    <a href="privacy.html">Privacy policy</a>
-    <a href="#support">Support</a>
-    <span>Apple Music is a trademark of Apple Inc. Chune Music is not made by Apple. Phone drawn for illustration.</span>
-  </div>
-</footer>
 
 <script>
 {
-  const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const shell = inner => `<div class="dev"><i class="btn l act"></i><i class="btn l vu"></i><i class="btn l vd"></i><i class="btn r side"></i><i class="btn r cam"></i><div class="bez"><div class="scr">${inner}<b class="isl"></b></div></div></div>`;
-  const media = (src, alt, video) => video
-    ? `<video muted loop playsinline preload="metadata" poster="${video}.jpg" aria-label="${esc(alt)}"><source src="${video}.mp4" type="video/mp4"></video>`
-    : `<img src="${src}" alt="${esc(alt)}" loading="lazy">`;
-
-  const shots = [
-    ["img/welcome.jpg", "Welcome", "Black, gold and green, like the icon.", "The welcome screen: a glowing gold and green ring around a play button, the name Chune Music, four short notes on what the app does and a Connect Apple Music button."],
-    ["img/crate.jpg", "Flip through albums", "Hold the center of the wheel.", "Flipping through albums: one cover large in the middle, the next ones stacked at an angle beside it, with the wheel below."],
-    ["img/queue.jpg", "Up next", "Reorder or remove what's coming.", "The queue above the wheel: the song playing, then three more with their covers and lengths."],
-    ["img/album.jpg", "Albums in their colors", "Titles take the cover's own color.", "An album page: a purple and red marbled cover, its title in purple, Play and Shuffle buttons and the track list."],
-    ["img/stats.jpg", "Your listening", "Minutes, days and hours, kept on your phone.", "Your Listening: minutes listened this week, a bar chart for each day and another for the time of day."],
-    ["img/settings.jpg", "Settings and icons", "Five app icons to choose from.", "Settings: shuffle, Smart Shuffle, repeat, similar songs, crossfade and time left, then a row of five app icons."],
+  // The app's demo songs, in the order of the covers on the page, each with the colors the page takes from it.
+  const songs = [
+    { title: 'Saltwater Gold', artist: 'Mar y Sol', dur: 120, deep: '#240a1f', mid: '#43142f', accent: '#ff9a5c', light: '#ffe9cf' },
+    { title: 'Neon Mercury', artist: 'Juno Vale', dur: 137, deep: '#120d3a', mid: '#271a6b', accent: '#c3a2ff', light: '#efe6ff' },
+    { title: 'Paper Walls', artist: 'Archive Street', dur: 152, deep: '#1e1614', mid: '#4a261a', accent: '#e2a65f', light: '#f3efe6' },
+    { title: 'Second Moon', artist: 'Orla Finch', dur: 129, deep: '#1a1305', mid: '#3a2b0a', accent: '#eabd57', light: '#fff0cd' },
+    { title: 'Soft Machine Garden', artist: 'Hana Okada', dur: 146, deep: '#2a1b16', mid: '#523328', accent: '#f0b79e', light: '#ffeee3' },
+    { title: 'Glass Harbour', artist: 'Nils Aurel', dur: 160, deep: '#04212b', mid: '#0a414d', accent: '#62d6c6', light: '#e8fff6' }
   ];
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement.style, theme = document.querySelector("meta[name=theme-color]");
+  const art = [...document.querySelectorAll(".art img")], covers = [...document.querySelectorAll(".cover")];
+  const dial = $("dial"), seek = $("seek");
+  let now = 0, time = 42, timer = 0, drag = null, spun = false;
 
-  for (const el of document.querySelectorAll(".ph[data-src],.ph[data-video]")) {
-    el.innerHTML = shell(media(el.dataset.src, el.dataset.alt, el.dataset.video));
-  }
-  const gal = document.getElementById("gal");
-  gal.innerHTML = shots.map(([src, t, s, alt]) =>
-    `<figure><div class="ph">${shell(media(src, alt))}</div><figcaption><b>${esc(t)}</b><span>${esc(s)}</span></figcaption></figure>`).join("");
+  const load = img => { if (img.dataset.src) { img.src = img.dataset.src; img.removeAttribute("data-src"); } };
+  // The other big pictures wait until the page itself has loaded.
+  if (document.readyState === "complete") art.forEach(load); else addEventListener("load", () => art.forEach(load));
 
-  const step = d => gal.scrollBy({ left: d * (gal.querySelector("figure").offsetWidth + 24), behavior: "smooth" });
-  document.getElementById("prev").addEventListener("click", () => step(-1));
-  document.getElementById("next").addEventListener("click", () => step(1));
-  gal.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); } if (e.key === "ArrowRight") { e.preventDefault(); step(1); } });
+  const showTime = () => {
+    const { dur } = songs[now], text = Math.floor(time / 60) + ":" + String(Math.floor(time % 60)).padStart(2, "0");
+    $("clock").textContent = text;
+    $("arc").setAttribute("stroke-dasharray", Math.max(0.01, time / dur * 100) + " 200");
+    seek.max = dur; seek.value = time; seek.setAttribute("aria-valuetext", text);
+  };
+  const pick = i => {
+    now = (i + songs.length) % songs.length; time = 0;
+    const s = songs[now];
+    for (const k of ["deep", "mid", "accent", "light"]) root.setProperty("--" + k, s[k]);
+    theme.content = s.deep;
+    $("artist").textContent = s.artist; $("title").textContent = s.title;
+    load(art[now]);
+    art.forEach((img, n) => img.classList.toggle("on", n === now));
+    covers.forEach((c, n) => c.setAttribute("aria-pressed", n === now));
+    showTime();
+  };
+  const play = on => {
+    clearInterval(timer); timer = 0;
+    if (on) timer = setInterval(() => { time += 0.25; if (time >= songs[now].dur) pick(now + 1); else showTime(); }, 250);
+    $("play").setAttribute("aria-label", on ? "Pause" : "Play");
+    $("play").querySelector("path").setAttribute("d", on ? "M-9 -11h6v22h-6zM3 -11h6v22h-6z" : "M-8 -12L13 0L-8 12z");
+  };
 
-  // Videos play while on screen, and not at all for people who ask for less motion: they get the controls instead.
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const vids = [...document.querySelectorAll("video")];
-  if (still) vids.forEach(v => { v.controls = true; });
-  else {
-    const watch = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) e.target.play().catch(() => { e.target.controls = true; });
-      else e.target.pause();
-    }), { threshold: 0.4 });
-    vids.forEach(v => watch.observe(v));
-  }
+  // Spinning: the arc follows the finger, once round for the whole song. A press that never moves is left to the buttons.
+  const angle = e => { const r = dial.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
+  dial.addEventListener("pointerdown", e => { if (e.button) return; drag = { a: angle(e), x: e.clientX, y: e.clientY, on: false }; spun = false; });
+  dial.addEventListener("pointermove", e => {
+    if (!drag) return;
+    if (!drag.on) {
+      if (!e.buttons) { drag = null; return; }
+      if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
+      drag.on = spun = true; dial.setPointerCapture(e.pointerId);
+    }
+    const a = angle(e); let turn = a - drag.a;
+    if (turn > 180) turn -= 360; if (turn < -180) turn += 360;
+    drag.a = a;
+    time = Math.max(0, Math.min(songs[now].dur, time + turn / 360 * songs[now].dur));
+    showTime();
+  });
+  const drop = () => { drag = null; setTimeout(() => { spun = false; }); };
+  dial.addEventListener("pointerup", drop);
+  dial.addEventListener("pointercancel", drop);
 
-  const feats = [
-    ["M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0", "The wheel", "Spin through songs, turn the volume and flip through albums, all from one place."],
-    ["M5 5h14v14H5zM10 9l5 3-5 3z", "One-tap play", "Tap an album or playlist in the row at the top of the home screen and it starts at once. Tap a paused one to carry on. With Shuffle on, it starts on a random song."],
-    ["M4 7h3l10 10h3M4 17h3l3-3M14 10l3-3h3M17 4l3 3-3 3M17 14l3 3-3 3", "Smart Shuffle", "Favors what you haven't heard lately, and keeps one artist from playing twice in a row."],
-    ["M3 12c3-6 6-6 9 0s6 6 9 0", "Crossfade", "Songs blend into each other, over 2 to 12 seconds."],
-    ["M12 7v5l3 2M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0", "Sleep timer", "Stop after a set time, or at the end of the album."],
-    ["M4 20V10M10 20V4M16 20v-7M22 20H2", "Your listening", "Minutes each day, the hours you listen, your top artists, albums and songs, and a year card to share."],
-    ["M12 4v11M7 10l5 5 5-5M5 20h14", "Downloaded only", "Show just the music that's on your iPhone, for flights and bad signal."],
-    ["M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M16 16l4 4", "All of Apple Music", "Search your library, or switch to find songs, artists and albums you don't own yet."],
-    ["M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z", "For You", "Apple's picks for you, new releases and the charts, a tap away."],
-    ["M7 9a3 3 0 1 0 0 .1M17 9a3 3 0 1 0 0 .1M2 19c1-3 3-5 5-5s4 2 5 5M12 19c1-3 3-5 5-5s4 2 5 5", "Listen Together", "Share what's playing over SharePlay, so friends hear the same song at the same moment.", "Beta"],
-    ["M3 17h18M5 17l2-6h10l2 6M7 20v-3M17 20v-3M7 11l1-4h8l1 4", "CarPlay", "Play from Last Played, Albums, Playlists and Artists on your car's screen."],
-    ["M12 8v1M12 11v5M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0", "Song Info", "Sound quality, lyrics, label, the album's story and how often you've played it."],
-    ["M4 6h16M4 12h16M4 18h10M18 16l3 2-3 2", "Queue that listens", "Play next, add to the end, drag to reorder, and save the queue as a playlist."],
-    ["M12 12l7 3-3 1-1 3zM8 3v3M3 8h3M4.5 4.5l2 2", "Small touches", "Tap the time for time left, tap the title to copy it, and hold next or previous to wind through a song."],
-    ["M9 4h6l-1 6 3 3H7l3-3zM12 13v7", "Your favorites first", "Hold an album to pin it to the front. Playlists you played last come first, wherever you played them."],
-    ["M4 4h7v7H4zM13 4h7v7h-7zM4 13h16v7H4z", "Widgets", "What's playing on your Home Screen and Lock Screen, with play, pause and next, and a play button in Control Center."],
-    ["M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3M6 11a6 6 0 0 0 12 0M12 17v4", "Siri and Shortcuts", "Say \"Shuffle my library in Chune Music\" or \"Play my starred songs in Chune Music\". They're in the Shortcuts app too."],
-    ["M5 5h6v6H5zM13 5h6v6h-6zM5 13h6v6H5zM13 13h6v6h-6z", "Icons to choose", "Pick the app icon you like from five, in Settings."],
-  ];
-  document.getElementById("feats").innerHTML = feats.map(([d, t, p, tag]) =>
-    `<div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg><h3>${esc(t)}${tag ? `<span class="soon">${esc(tag)}</span>` : ""}</h3><p>${esc(p)}</p></div>`).join("");
+  seek.addEventListener("input", () => { time = +seek.value; showTime(); });
+  $("prev").addEventListener("click", () => { if (!spun) pick(now - 1); });
+  $("next").addEventListener("click", () => { if (!spun) pick(now + 1); });
+  $("play").addEventListener("click", () => { if (!spun) play(!timer); });
+  covers.forEach((c, n) => c.addEventListener("click", () => pick(n)));
 
-  const btn = document.getElementById("copy");
-  btn.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(document.getElementById("addr").textContent); btn.textContent = "Copied"; }
-    catch { btn.textContent = "Select the address to copy it"; }
-    setTimeout(() => { btn.textContent = "Copy address"; }, 2200);
+  const copy = $("copy");
+  copy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("addr").textContent); copy.textContent = "Copied"; }
+    catch { copy.textContent = "Select it to copy"; }
+    setTimeout(() => { copy.textContent = "Copy address"; }, 2200);
   });
 }
 </script>
