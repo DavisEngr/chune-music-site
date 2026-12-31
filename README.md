@@ -11,7 +11,7 @@ keeps, and a way to get in touch.
 | --- | --- |
 | `index.html` | The home page: markup, styles and a small script in one file |
 | `privacy.html` | The privacy policy, linked from the app and the App Store page |
-| `img/` | The app icon and its alternates (`icon*.png`), the screenshots, and the demo songs' artwork: `hero-*.jpg` fills the first screen, `cover-*.jpg` is the square cover |
+| `img/` | The app icon and its alternates (`icon*.png`), the screenshots (`home.jpg`, `crate.jpg`, `queue.jpg`, `album.jpg`, `stats.jpg`), the same screens in an iPhone 18 Pro Max frame (`phone-*.webp`, used on the page), `share.jpg` for link previews, and the demo songs' artwork: `hero-*.jpg` fills the first screen, `cover-*.jpg` is the square cover |
 | `video/` | The wheel demo clips (`.mp4`) and their poster frames (`.jpg`), not used on the page at the moment |
 | `fonts/` | The Archivo font (`.woff2`) and its licence (`OFL.txt`) |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are, without Jekyll |
@@ -35,6 +35,14 @@ minute or two.
 This repository is the only copy of the site's images and clips. Replace files here with new ones
 under the same names so `index.html` needs no changes. Screenshots stay `.jpg`, and each `.mp4` keeps
 a matching `.jpg` poster.
+
+The page shows the `phone-*.webp` pictures, so rebuild those when a screenshot changes. The frame is
+Apple's own, from [Apple Design Resources](https://developer.apple.com/design/resources/#product-bezels)
+(iPhone 18 Pro Max, Silver, Portrait). Put the screenshot behind the frame's clear screen area and save
+the two as one picture. Follow Apple's
+[marketing guidelines](https://developer.apple.com/app-store/marketing/guidelines/#section-products):
+no added shadows, tilting or cropping. Don't add the empty frame file to this repository, because
+Apple's licence doesn't allow sharing it on its own.
 
 ## Covers and colors
 
