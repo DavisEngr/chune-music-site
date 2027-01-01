@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Chune Music">
 <meta property="og:title" content="Chune Music: your Apple Music, on a wheel">
-<meta property="og:description" content="An iPhone player for Apple Music built around a wheel. Spin to scrub, hold to flip through your albums, and let every cover color the app.">
+<meta property="og:description" content="Now on the App Store. An iPhone player for Apple Music built around a wheel. Spin to scrub, hold to flip through your albums, and let every cover color the app.">
 <meta property="og:url" content="https://davisengr.github.io/chune-music-site/">
 <meta property="og:image" content="https://davisengr.github.io/chune-music-site/img/share.jpg">
 <meta property="og:image:alt" content="The Chune Music icon and name beside the player on an iPhone">
@@ -65,7 +65,8 @@ nav div{display:flex;gap:4px}
 .words>p{margin-top:22px;font-size:clamp(18px,1.5vw,21px);max-width:44ch}
 .nb{white-space:nowrap}
 .cta{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:30px;font-size:15px}
-.cta a{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:99px;background:var(--accent);color:var(--deep);font-size:17px;font-weight:700;font-stretch:112%;text-decoration:none}
+.cta .store{display:block;padding:8px 8px 8px 0}.cta .store img{display:block;width:auto;height:54px}
+.cta span a{color:inherit;text-underline-offset:3px}
 
 /* The wheel */
 .player p{max-width:36ch}
@@ -177,13 +178,13 @@ footer span:last-child{flex:1 1 320px}
   </div>
   <nav class="wrap" aria-label="Main">
     <a class="brand" href="#top"><img src="img/icon-classic.png" alt="" width="40" height="40">Chune Music</a>
-    <div><a class="opt" href="#wheel">The wheel</a><a class="opt" href="#screens">Screens</a><a class="opt" href="#features">Features</a><a class="opt" href="#privacy">Privacy</a><a href="#support">Support</a></div>
+    <div><a class="opt" href="#wheel">The wheel</a><a class="opt" href="#screens">Screens</a><a class="opt" href="#features">Features</a><a class="opt" href="#privacy">Privacy</a><a class="opt" href="#support">Support</a><a href="https://apps.apple.com/app/chune-music-player/id6848806702">Get the app</a></div>
   </nav>
   <div class="hero wrap">
     <div class="words">
       <h1>Your Apple Music, <span class="nb">on a wheel.</span></h1>
       <p>An iPhone player built around a wheel. Spin to move through a song, hold to flip through your albums, and let every cover color the app.</p>
-      <div class="cta"><a href="#wheel">See how it works</a><span>Coming to the App Store.<br>For iPhone with iOS 26.</span></div>
+      <div class="cta"><a class="store" href="https://apps.apple.com/app/chune-music-player/id6848806702"><img src="img/app-store.svg" alt="Download on the App Store" width="162" height="54"></a><span>Now available on the App Store.<br>For iPhone with iOS 26 or later. <a href="#wheel">See how it works</a></span></div>
     </div>
     <div class="player">
       <div class="song"><i id="artist">Mar y Sol</i> – <b id="title">Saltwater Gold</b><span id="clock">0:42</span></div>
@@ -304,7 +305,7 @@ footer span:last-child{flex:1 1 320px}
     <h2>Questions or ideas?</h2>
     <p class="lead">Write to the developer. In the app, Settings also has a Send Feedback button.</p>
     <div class="mail"><a href="mailto:DavisEngr@pm.me" id="addr">DavisEngr@pm.me</a><button type="button" id="copy">Copy address</button></div>
-    <footer><span>© 2026 Chune Music</span><a href="privacy.html">Privacy policy</a><span>Apple Music and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. Chune Music is not made by Apple.</span></footer>
+    <footer><span>© 2026 Chune Music</span><a href="privacy.html">Privacy policy</a><span>App Store, Apple Music and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. Chune Music is not made by Apple.</span></footer>
   </div>
 </section>
 
