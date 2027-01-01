@@ -149,7 +149,7 @@ nav div{display:flex;gap:4px}
 footer{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:clamp(64px,8vw,112px);font-size:14px}
 footer span:last-child{flex:1 1 320px}
 
-@media(min-width:1100px){.phones{display:grid;grid-template-columns:repeat(4,238px);justify-content:space-between;gap:52px 20px}.phones figure:nth-child(even){margin-top:0}}
+@media(min-width:1100px){.phones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:52px 24px}.phones figure:nth-child(even){margin-top:0}}
 @media(max-width:1040px){.art{height:600px}}
 @media(max-width:860px){.gestures{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){nav .opt{display:none}}
@@ -244,14 +244,16 @@ footer span:last-child{flex:1 1 320px}
 <section class="band bright" id="screens">
   <h2 class="wrap">The artwork is what you see.</h2>
   <div class="row phones" tabindex="0" role="group" aria-label="Screens of the app">
+      <figure><img src="img/phone-player.webp" alt="The player: a sunset cover filling the top of the screen, the song’s name, and the wheel with the volume at the top and a star at the bottom." width="714" height="1480" loading="lazy"><figcaption><b>The player</b>The cover up top, the wheel under your thumb.</figcaption></figure>
       <figure><img src="img/phone-home.webp" alt="The home screen: a row of album covers above a large sunset cover and a small player bar." width="714" height="1480" loading="lazy"><figcaption><b>Home</b>Tap a cover in the top row and it plays.</figcaption></figure>
       <figure><img src="img/phone-crate.webp" alt="Flipping through albums: a ringed planet cover large in the middle, other covers angled on both sides, the wheel below." width="714" height="1480" loading="lazy"><figcaption><b>Flip through albums</b>Hold the center of the wheel.</figcaption></figure>
       <figure><img src="img/phone-queue.webp" alt="The queue above the wheel: the song playing, then five more." width="714" height="1480" loading="lazy"><figcaption><b>Up next</b>Reorder or remove what’s coming.</figcaption></figure>
-      <figure><img src="img/phone-album.webp" alt="An album page with a purple and red marbled cover and its title in purple." width="714" height="1480" loading="lazy"><figcaption><b>Albums in their colors</b>Titles take the cover’s own color.</figcaption></figure>
+      <figure><img src="img/phone-pastel.webp" alt="The player in Pastel: the same sunset cover fading into pale pink, with a white wheel." width="714" height="1480" loading="lazy"><figcaption><b>Pastel</b>A light look, tinted by the cover.</figcaption></figure>
       <figure><img src="img/phone-passport.webp" alt="A Song Passport: a paper ticket for the song Neon Mercury with its play count, then moods to pick and a note." width="714" height="1480" loading="lazy"><figcaption><b>Song Passport</b><em class="soon">Coming in 1.1</em>Pick a mood and keep notes on any song.</figcaption></figure>
-      <figure><img src="img/phone-passport-card.webp" alt="The passport as a cream card with the song’s rank, moods, plays and a stamp, above a Share button." width="714" height="1480" loading="lazy"><figcaption><b>A card to share</b><em class="soon">Coming in 1.1</em>In four styles, for stories or posts.</figcaption></figure>
+      <figure><img src="img/phone-passport-card.webp" alt="The share card: a ticket with the song’s cover, moods, rank and a stamp saying 44 times played, above a Share button." width="714" height="1480" loading="lazy"><figcaption><b>A card to share</b><em class="soon">Coming in 1.1</em>A ticket in four styles, for stories or posts.</figcaption></figure>
       <figure><img src="img/phone-artist.webp" alt="An artist page: a drawn portrait, then rank, plays and hours, and the top album." width="714" height="1480" loading="lazy"><figcaption><b>Artist pages</b><em class="soon">Coming in 1.1</em>Your plays and hours with each artist.</figcaption></figure>
-      <figure><img src="img/phone-listening.webp" alt="Your Listening: total plays and hours, and a wheel showing the hours of the day you listen." width="714" height="1480" loading="lazy"><figcaption><b>Your listening</b><em class="soon">Coming in 1.1</em>See when you listen, around a wheel.</figcaption></figure>
+      <figure><img src="img/phone-listening.webp" alt="Your Listening: Replay cards for this week and last week, total plays and hours, and a wheel of the hours you listen." width="714" height="1480" loading="lazy"><figcaption><b>Your listening</b><em class="soon">Coming in 1.1</em>See when you listen, around a wheel.</figcaption></figure>
+      <figure><img src="img/phone-replay.webp" alt="A page of a December Replay, called Your top songs, listing five songs with the time spent on each." width="714" height="1480" loading="lazy"><figcaption><b>Replay</b><em class="soon">Coming in 1.1</em>Your week or month, told as a story.</figcaption></figure>
   </div>
 </section>
 
@@ -266,6 +268,7 @@ footer span:last-child{flex:1 1 320px}
         <h4>Crossfade</h4><p>Songs blend into each other, over 2 to 12 seconds.</p>
         <h4>A queue you control</h4><p>Play next, add to the end, drag to reorder, and save the queue as a playlist.</p>
         <h4>Sleep timer</h4><p>Stop after a set time, or at the end of the album.</p>
+        <h4>Sideways player <em class="soon">Coming in 1.1</em></h4><p>Turn your iPhone and the cover and wheel sit next to Up Next.</p>
         <h4>Small touches</h4><p>Tap the time for time left, or tap the title to copy it.</p>
       </div>
       <div>
@@ -276,6 +279,7 @@ footer span:last-child{flex:1 1 320px}
         <h4>Downloaded only</h4><p>Show just the music that’s on your iPhone, for flights and bad signal.</p>
         <h4>Song Info</h4><p>Sound quality, lyrics, label, the album’s story and how often you’ve played it.</p>
         <h4>Song Passport <em class="soon">Coming in 1.1</em></h4><p>Moods, notes and a favorite moment for any song, with a card friends can scan to play it.</p>
+        <h4>Replay <em class="soon">Coming in 1.1</em></h4><p>Your week or month as a story, with a card to share.</p>
         <h4>Your year</h4><p>Top artists, albums and songs, and a year card to share.</p>
       </div>
       <div>
